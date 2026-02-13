@@ -1,0 +1,178 @@
+import React, { useEffect, useState } from "react";
+import EventsLogo from "../assets/EventsLogo.png";
+
+export default function Events() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="min-h-[calc(100vh-4rem)] flex items-center">
+      
+      {/* MOBILE BACKGROUND IMAGE */}
+      <div
+        className="block lg:hidden w-full h-[90vh] bg-cover bg-center bg-no-repeat relative"
+        style={{ backgroundImage: `url(${EventsLogo})` }}
+      >
+        <div className="absolute inset-0 bg-black/50"></div>
+
+        {/* Mobile Text Over BG */}
+        <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-10">
+
+          {/* TITLE */}
+          <h1
+            className={`
+              text-3xl sm:text-4xl font-bold text-white mb-6 transition-all duration-1000
+              ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}
+            `}
+          >
+            Sécurité d'Événements :
+            <br />
+            Une Présence Discrète et Efficace
+          </h1>
+
+          <div className="space-y-6 text-white">
+
+            {/* ITEM 1 */}
+            <div
+              className={`flex items-center gap-2 transition-all duration-1000 delay-200
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">🔀</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">GESTION DES FLUX</h3>
+                
+              </div>
+            </div>
+
+            {/* ITEM 2 */}
+            <div
+              className={`flex items-center gap-2 transition-all duration-1000 delay-300
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">⚠️</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">PRÉVENTION</h3>
+                
+              </div>
+            </div>
+
+            {/* ITEM 3 */}
+            <div
+              className={`flex items-center gap-2 transition-all duration-1000 delay-400
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">⛑️</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">PREMIERS SECOURS</h3>
+                
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* DESKTOP VERSION */}
+      <div className="hidden lg:grid grid-cols-2 w-full gap-0">
+
+        {/* Left Image */}
+        <div
+          className={`
+            relative h-[85vh] transition-all duration-1000
+            ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}
+          `}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-900/20 to-gray-900/40 rounded-lg"></div>
+          <img
+            src={EventsLogo}
+            alt="Protection de chantier"
+            className="w-full h-full object-cover rounded-lg"
+          />
+        </div>
+
+        {/* Right Content */}
+        <div className="flex flex-col justify-center px-16">
+
+          {/* Title */}
+          <h1
+            className={`
+              text-4xl xl:text-5xl font-bold text-white mb-12 leading-tight transition-all duration-1000
+              ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}
+            `}
+          >
+            Sécurité d'Événements :<br />
+            <span className="text-white">Une Présence Discrète et Efficace</span>
+          </h1>
+
+          <div className="space-y-8 text-white">
+
+            {/* Desktop Item 1 */}
+            <div
+              className={`flex items-start gap-4 transition-all duration-1000 delay-200
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">🔀</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">GESTION DES FLUX</h3>
+                <p className="text-gray-300 text-lg">
+                  Organisation fluide des entrées et sorties des invités.
+                </p>
+              </div>
+            </div>
+
+            {/* Desktop Item 2 */}
+            <div
+              className={`flex items-start gap-4 transition-all duration-1000 delay-300
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">⚠️</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">PRÉVENTION</h3>
+                <p className="text-gray-300 text-lg">
+                  Anticipation et gestion proactive des situations à risque.
+                </p>
+              </div>
+            </div>
+
+            {/* Desktop Item 3 */}
+            <div
+              className={`flex items-start gap-4 transition-all duration-1000 delay-400
+                ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}
+              `}
+            >
+              <div className="bg-green-700 p-3 rounded-lg">
+                <span className="text-2xl">⛑️</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold">PREMIERS SECOURS</h3>
+                <p className="text-gray-300 text-lg">
+                  Agents formés pour intervenir rapidement en cas d'urgence.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
